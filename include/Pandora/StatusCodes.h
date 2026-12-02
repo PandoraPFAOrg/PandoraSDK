@@ -119,7 +119,7 @@ namespace pandora::detail
 
 #define RETURN_ON_ERROR(Command)                                                                                                                    \
 {                                                                                                                                                   \
-    if (const auto _status = (Command); _status != pandora::STATUS_CODE_SUCCESS)                                                                    \
+    if (const pandora::StatusCode _status(Command); _status != pandora::STATUS_CODE_SUCCESS)                                                        \
     {                                                                                                                                               \
         pandora::detail::LogStatusAction(#Command, "return", StatusCodeToString(_status), __FUNCTION__, __FILE__, __LINE__);                        \
         return _status;                                                                                                                             \
@@ -128,7 +128,7 @@ namespace pandora::detail
 
 #define RETURN_ON_ERROR_EXCEPT(Command, AllowedCode)                                                                                                \
 {                                                                                                                                                   \
-    if (const auto _status = (Command); _status != pandora::STATUS_CODE_SUCCESS && _status != (AllowedCode))                                        \
+    if (const pandora::StatusCode _status(Command); _status != pandora::STATUS_CODE_SUCCESS && _status != (AllowedCode))                            \
     {                                                                                                                                               \
         pandora::detail::LogStatusAction(#Command, "return", StatusCodeToString(_status), __FUNCTION__, __FILE__, __LINE__);                        \
         return _status;                                                                                                                             \
@@ -149,7 +149,7 @@ namespace pandora::detail
 
 #define THROW_ON_ERROR(Command)                                                                                                                     \
 {                                                                                                                                                   \
-    if (const auto _status = (Command); _status != pandora::STATUS_CODE_SUCCESS)                                                                    \
+    if (const pandora::StatusCode _status(Command); _status != pandora::STATUS_CODE_SUCCESS)                                                        \
     {                                                                                                                                               \
         pandora::detail::LogStatusAction(#Command, "throw", StatusCodeToString(_status), __FUNCTION__, __FILE__, __LINE__);                         \
         throw pandora::StatusCodeException(_status);                                                                                                \
@@ -158,7 +158,7 @@ namespace pandora::detail
 
 #define THROW_ON_ERROR_EXCEPT(Command, AllowedCode)                                                                                                 \
 {                                                                                                                                                   \
-    if (const auto _status = (Command); _status != pandora::STATUS_CODE_SUCCESS && _status != (AllowedCode))                                        \
+    if (const pandora::StatusCode _status(Command); _status != pandora::STATUS_CODE_SUCCESS && _status != (AllowedCode))                            \
     {                                                                                                                                               \
         pandora::detail::LogStatusAction(#Command, "throw", StatusCodeToString(_status), __FUNCTION__, __FILE__, __LINE__);                         \
         throw pandora::StatusCodeException(_status);                                                                                                \
