@@ -62,8 +62,8 @@ public:
      *  @param  fallback the fallback value to use when the element is missing
      *  @param  t to receive the value
      */
-    template <typename T>
-    static StatusCode ReadOptionalWithDefault(const TiXmlHandle &xmlHandle, const std::string &xmlElementName, const T &fallback, T &t);
+    template <typename T, typename U>
+    static StatusCode ReadOptionalWithDefault(const TiXmlHandle &xmlHandle, const std::string &xmlElementName, const U &fallback, T &t);
 
     /**
      *  @brief  Read a vector of values from a (space separated) list in an xml element
@@ -183,8 +183,8 @@ inline StatusCode XmlHelper::ReadOptional(const TiXmlHandle &xmlHandle, const st
     return (STATUS_CODE_NOT_FOUND == statusCode) ? STATUS_CODE_SUCCESS : statusCode;
 }
 
-template <typename T>
-inline StatusCode XmlHelper::ReadOptionalWithDefault(const TiXmlHandle &xmlHandle, const std::string &xmlElementName, const T &fallback, T &t)
+template <typename T, typename U>
+inline StatusCode XmlHelper::ReadOptionalWithDefault(const TiXmlHandle &xmlHandle, const std::string &xmlElementName, const U &fallback, T &t)
 {
     const StatusCode statusCode = XmlHelper::ReadValue(xmlHandle, xmlElementName, t);
 
